@@ -1,0 +1,28 @@
+O XGBoost com todas as features chegou a ~34% de acurácia em product_category,
+16% em payment_method e 20% em age_group. payment_method e age_group são
+imprevisíveis com esses dados. As features existentes (preço, cidade, segmento,
+etc.) não têm correlação com essas variáveis — é o que a ANOVA mostra. 
+O modelo chuta, e acerta na mesma frequência que o acaso. product_category tem sinal,
+principalmente em original_price. Mas os preços das categorias se sobrepõem
+demais: $100 pode ser de quase qualquer categoria. O modelo só consegue acertar
+com certeza os extremos (eletrônicos caros). O resto é ambíguo por natureza do
+dado. O dataset é sintético e não contém correlação entre as features disponíveis e os targets payment_method e
+age_group. Para product_category o único sinal vem do preço, mas os ranges são
+muito sobrepostos. O resultado é inconclusivo. 
+Não vejo formas de melhorar esses resultados devido ao dataset que temos em mãos.
+
+ Usei o ANOVA F-test (f_classif) pra testar: dado um target (ex:
+ payment_method), os valores das features numéricas (ex: original_price) são
+ estatisticamente diferentes entre as classes, ou são essencialmente a mesma
+ distribuição? O resultado: "0/6 features significativas". Significa que, para
+ qualquer feature que você olhe, os valores dela são basicamente os mesmos
+ independentemente de ser pagamento com cartão, cash, PayPal etc. As diferenças
+ que existem são explicáveis por puro acaso (p > 0.05).
+
+ O conjunto de teste (X_test) foi usado tanto para guiar o treinamento via early
+ stopping quanto para medir o desempenho final do modelo. Isso significa que o
+ modelo teve contato indireto com esses dados durante o treino, o que pode
+ tornar as métricas ligeiramente mais otimistas do que seriam em dados
+ completamente novos. O ideal seria separar um terceiro conjunto exclusivo para
+ avaliação final. Neste contexto, o impacto prático é pequeno dado que os dados
+ são balanceados, mas a limitação é reconhecida.

@@ -1,0 +1,43 @@
+O metaestimador escolhido foi o RandomForestClassifier.
+Ele é um modelo que encapsula múltiplas árvores de decisão,
+treina cada uma em subconjuntos diferentes dos dados e combina suas
+predições via votação majoritária.
+
+Foi escolhido porque o dataset tem variáveis numéricas e binárias em
+escalas muito diferentes, e o RandomForest não depende de escala por ser
+baseado em limiares de ordenação. Ele também captura relações não-lineares
+entre as variáveis clínicas, é robusto a outliers presentes nos dados,
+reduz overfitting comparado a uma árvore única, fornece probabilidades
+para avaliar o risco de cada paciente e mostra a importância de cada
+feature para entender o modelo.
+
+No pré-processamento, primeiro foi verificada a existência de valores
+ausentes e não foram encontrados nenhum, então o dataset já estava limpo.
+As variáveis foram separadas em 7 numéricas (age, creatinine_phosphokinase,
+ejection_fraction, platelets, serum_creatinine, serum_sodium e time) e 5
+binárias (anaemia, diabetes, high_blood_pressure, sex e smoking). As
+variáveis binárias já estavam codificadas como 0 e 1, então foram mantidas
+como estavam sem precisar de OneHotEncoder ou LabelEncoder. As variáveis
+numéricas foram normalizadas com MinMaxScaler para o intervalo entre 0 e 1.
+As classes estavam desbalanceadas com 68% de sobreviventes e 32% de óbitos,
+então foi aplicado SMOTE para平衡 as classes, deixando ambas com 203
+amostras cada. Por fim, os dados foram divididos em 70% para treino e 30%
+para teste, mantendo a proporção das classes em ambos os conjuntos.
+
+Na inferência, o sistema foi testado com três novos pacientes de perfis
+diferentes. O paciente 1, de 78 anos com anemia e creatinina alta, foi
+classificado no grupo de óbito com 93% de probabilidade. O paciente 2, de
+45 anos saudável sem comorbidades, foi classificado no grupo de
+sobrevivência com 98.8% de probabilidade. O paciente 3, de 50 anos com
+diabetes e fumante, foi classificado no grupo de óbito com 87.6% de
+probabilidade.
+
+O modelo final apresentou acurácia de 87.7%, sensibilidade de 91.8% para
+identificar corretamente quem faleceu e especificidade de 83.6% para
+identificar corretamente quem sobreviveu. As três features mais importantes
+para o modelo foram tempo de acompanhamento, creatinina sérica e fração de
+ejeção.
+  
+PS: As variaveis BINARIAS ja estao em 0/1, portanto NAO sao normalizadas.
+Nenhuma transformacao adicional (OneHot, LabelEncoder) e necessaria pois
+ja estao no formato numerico adequado para o modelo.
